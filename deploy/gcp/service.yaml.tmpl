@@ -1,0 +1,99 @@
+# Control Tower Cloud Run service. Rendered by deploy-control-tower.sh for
+#   cimb-tower-web  people, behind IAP (IAP is switched on after the replace)
+#   cimb-tower-api  pipelines; Cloud Run IAM check off, the app verifies the
+#                   Google ID token itself (signature, audience, allow-list).
+#                   Cloud Run would strip the token signature if it checked it.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ${SERVICE}
+  labels:
+    purpose: control-tower-poc
+    component: ${COMPONENT}
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/invoker-iam-disabled: "${INVOKER_IAM_DISABLED}"
+spec:
+  template:
+    metadata:
+      labels:
+        purpose: control-tower-poc
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "5"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/cloudsql-instances: ${SQL_CONNECTION}
+    spec:
+      serviceAccountName: ${RUNTIME_SA}
+      containerConcurrency: 40
+      timeoutSeconds: 120
+      containers:
+        - image: ${IMAGE}
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          env:
+            - name: CT_ENV
+              value: ${CT_ENV_VALUE}
+            - name: CT_DEV_AUTH
+              value: "false"
+            # Control Tower starts its eval runner and sanity jobs (Cloud Run jobs).
+            - name: CT_JOB_STARTER
+              value: cloud_run
+            - name: CT_JOBS_PROJECT
+              value: ${JOBS_PROJECT}
+            - name: CT_JOBS_REGION
+              value: ${JOBS_REGION}
+            # Demo mode only: a real Admin may act as the seeded demo people.
+            - name: CT_ACT_AS
+              value: "${ACT_AS}"
+            - name: CT_IAP_AUDIENCE
+              value: ${IAP_AUDIENCE}
+            # Admin page sign-in access writes this IAP policy (web service only).
+            - name: CT_IAP_RESOURCE
+              value: "${IAP_RESOURCE}"
+            - name: CT_PUBLIC_URL
+              value: ${API_URL}
+            - name: CT_MACHINE_AUDIENCE
+              value: ${API_URL}
+            - name: CT_MACHINE_ALLOWLIST
+              value: '${MACHINE_ALLOWLIST}'
+            - name: CT_BOOTSTRAP_ADMINS
+              value: '${BOOTSTRAP_ADMINS}'
+            - name: CT_UPLOAD_DIR
+              value: /uploads
+            - name: CT_TOKEN_SIGNING_KEY_PATH
+              value: /secrets/token/key.pem
+            - name: CT_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: cimb-tower-db-url-app
+                  key: latest
+          volumeMounts:
+            - name: token-key
+              mountPath: /secrets/token
+              readOnly: true
+            - name: uploads
+              mountPath: /uploads
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24
+      volumes:
+        - name: token-key
+          secret:
+            secretName: cimb-tower-token-key
+            items:
+              - key: latest
+                path: key.pem
+        - name: uploads
+          csi:
+            driver: gcsfuse.run.googleapis.com
+            volumeAttributes:
+              bucketName: ${UPLOAD_BUCKET}

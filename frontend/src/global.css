@@ -1,0 +1,54 @@
+/* DevX doctrine tokens for both colour schemes. Components use var(--ct-*). */
+:root,
+[data-mantine-color-scheme="light"] {
+  --ct-ink: #0a0a0a;
+  --ct-ink2: #1a1a1a;
+  --ct-muted: #5c6066;
+  --ct-muted2: #8a8f96;
+  --ct-rule: #e5e5e5;
+  --ct-rule2: #f0f0f0;
+  --ct-paper: #ffffff;
+  --ct-paper2: #fafaf8;
+  --ct-paper3: #f4f4f1;
+  --ct-accent: #1e6fff;
+  --ct-accent-soft: #e8f0ff;
+  --ct-warn: #c0392b;
+  --ct-ok: #0a7c53;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --ct-ink: #f2f2f0;
+  --ct-ink2: #d9dadc;
+  --ct-muted: #9ba0a7;
+  --ct-muted2: #6e737a;
+  --ct-rule: #26292e;
+  --ct-rule2: #1c1f23;
+  --ct-paper: #0e0f11;
+  --ct-paper2: #15171a;
+  --ct-paper3: #1c1f23;
+  --ct-accent: #5b95ff;
+  --ct-accent-soft: #132242;
+  --ct-warn: #e5675a;
+  --ct-ok: #35c48a;
+}
+
+body {
+  background: var(--ct-paper);
+  color: var(--ct-ink2);
+  font-feature-settings: "tnum";
+}
+.mantine-Table-table {
+  border-top: 1px solid var(--ct-ink);
+}
+.mantine-Table-th {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ct-muted) !important;
+}
+a {
+  color: var(--ct-accent);
+}
+

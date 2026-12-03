@@ -1,0 +1,31 @@
+# LOCAL DEMO ONLY. One user per role. Loaded by `make seed-demo`, never in prod.
+users:
+  - {email: admin@demo.local, name: "Ada Admin", roles: [admin]}
+  - {email: admin2@demo.local, name: "Abe Admin", roles: [admin]}
+  - {email: ivy.owner@demo.local, name: "Ivy Owner", roles: [idea_owner]}
+  - {email: ian.approver@demo.local, name: "Ian Approver", roles: [idea_approver]}
+  - {email: gina.gov@demo.local, name: "Gina Governance", roles: [ai_governance]}
+  - {email: dan.dev@demo.local, name: "Dan Developer", roles: [developer]}
+  - {email: deb.dev@demo.local, name: "Deb Developer", roles: [developer]}
+  - {email: sara.arch@demo.local, name: "Sara Architect", roles: [senior_architect]}
+  - {email: paul.platform@demo.local, name: "Paul Platform", roles: [platform_engineer]}
+  - {email: quinn.quality@demo.local, name: "Quinn Quality", roles: [quality_owner]}
+  - {email: tara.lead@demo.local, name: "Tara Tech Lead", roles: [tech_lead]}
+  - {email: sam.security@demo.local, name: "Sam Security", roles: [security_architect]}
+  - {email: dina.dpo@demo.local, name: "Dina DPO", roles: [dpo]}
+  - {email: fiona.finance@demo.local, name: "Fiona Finance", roles: [finance]}
+settings:
+  # Dev residency: Singapore allowed for every tier because no Gemini model
+  # runs in Jakarta. Open point for CIMB.
+  residency:
+    onshore_only: true
+    allowed_regions:
+      tier_0: [asia-southeast2, asia-southeast1]
+      tier_1: [asia-southeast2, asia-southeast1]
+      tier_2: [asia-southeast2, asia-southeast1]
+  default_budgets: {dev: 50, production: 500, currency: USD, period: monthly}
+  registry_catalog:
+    - {kind: tool, name: "calculate_compound_interest", ref: "tool/finance/compound-interest"}
+    - {kind: tool, name: "query_knowledge_base", ref: "tool/rag/athena-kb"}
+    - {kind: mcp_server, name: "BigQuery MCP (Google)", ref: "mcp/google/bigquery"}
+    - {kind: api, name: "Core banking accounts API (read)", ref: "api/corebank/accounts"}

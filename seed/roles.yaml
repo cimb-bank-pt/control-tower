@@ -1,0 +1,46 @@
+# Roles (design doc section 1) and the permission matrix (Appendix 9).
+# Permissions are shown to Admins; the app enforces stage actions through the
+# stage -> role table in app/domain/stages.py.
+roles:
+  idea_owner: "Raises the idea, answers the risk questions, assigns the developer, requests decommissioning (1, 3, 5, D1)"
+  idea_approver: "Approves the idea (2)"
+  ai_governance: "Finalises the risk tier, reviews privilege exceptions, sets tier quality defaults (4, 6b)"
+  developer: "Build submission and the staging commit (6, 9)"
+  senior_architect: "Architecture approval and repository access (7)"
+  platform_engineer: "IAM roles, LiteLLM keys, agent config and registration; teardown (8, 12, D4)"
+  quality_owner: "Quality sign-off and per-agent thresholds (10)"
+  tech_lead: "Deployment and decommission approval (11, D2)"
+  security_architect: "Security review before production (10a)"
+  dpo: "Personal data review (6a)"
+  finance: "Budget and cost alerts (F1, B1, B2) and the Finance pane; approves nothing"
+  admin: "Assigns roles and manages settings; approves no tickets"
+permissions:
+  ticket.raise: [idea_owner]
+  ticket.risk_answer: [idea_owner]
+  ticket.assign_developer: [idea_owner]
+  decommission.request: [idea_owner]
+  idea.decide: [idea_approver]
+  risk.finalise: [ai_governance]
+  exception.review: [ai_governance]
+  quality.tier_thresholds: [ai_governance]
+  guardrails.tier: [ai_governance]
+  alert_rules.edit: [ai_governance]
+  dpo.review: [dpo]
+  build.submit: [developer]
+  commit.record: [developer]
+  architecture.approve: [senior_architect]
+  provisioning.dev: [platform_engineer]
+  provisioning.prod: [platform_engineer]
+  change.config_only: [platform_engineer]
+  decommission.teardown: [platform_engineer]
+  quality.signoff: [quality_owner]
+  quality.agent_thresholds: [quality_owner]
+  security.review: [security_architect]
+  pane.finance: [finance]
+  deploy.approve: [tech_lead]
+  decommission.approve: [tech_lead]
+  roles.assign: [admin]
+  settings.manage: [admin]
+  tickets.view: [idea_owner, idea_approver, ai_governance, developer, senior_architect,
+                 platform_engineer, quality_owner, tech_lead, security_architect, dpo,
+                 finance, admin]

@@ -1,0 +1,13 @@
+# Reference data for every environment. Models = the LiteLLM gateway model
+# list with the region each model runs in (checked 25 Nov 2026: no Gemini model
+# answers in asia-southeast2; gemini-3.5-flash answers in asia-southeast1).
+business_units:
+  - {name: "Retail Banking", is_sharia: false}
+  - {name: "Wealth Management", is_sharia: false}
+  - {name: "Corporate Banking", is_sharia: false}
+  - {name: "Unit Usaha Syariah (Sharia BU)", is_sharia: true}
+  - {name: "Operations", is_sharia: false}
+models:
+  - {name: "gemini-3.5-flash", region: "global", is_onshore: false}
+  - {name: "gemini-3.5-flash-sg", region: "asia-southeast1", is_onshore: false}
+  - {name: "text-embedding-005-sg", region: "asia-southeast1", is_onshore: false}

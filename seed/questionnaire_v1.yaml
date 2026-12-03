@@ -1,0 +1,48 @@
+# AI Risk Triage questionnaire, version 1 (design doc Appendix 2).
+# Scores: A=1, B=2, C=3. trigger: true marks a hard Tier 2 trigger.
+# Questions 9-11 vary by AI type. Their wording below is a PLACEHOLDER until
+# AI Governance provides the AI Risk Triage template.
+version: 1
+effective_from: 2026-11-25
+questions:
+  - {number: 0, section: null, text: "AI type",
+     options: {A: "ML / DL", B: "Generative AI", C: "Off-the-shelf tool"}}
+  - {number: 1, section: business, text: "Regulatory / compliance exposure",
+     options: {A: "No regulatory or compliance use", B: "Internal compliance use", C: "Regulatory action"},
+     triggers: [C]}
+  - {number: 2, section: business, text: "Financial impact if it goes wrong",
+     options: {A: "Below IDR 175M", B: "Below IDR 1.75B", C: "IDR 1.75B or more"}, triggers: [C]}
+  - {number: 3, section: business, text: "Operational impact",
+     options: {A: "1 sub-directorate", B: "2-5 sub-directorates", C: "More than 5 sub-directorates"}}
+  - {number: 4, section: business, text: "Customer impact",
+     options: {A: "Fewer than 1,000 customers", B: "1,000-5,000 customers", C: "5,000 customers or more"}}
+  - {number: 5, section: business, text: "Reputational risk",
+     options: {A: "Internal use only", B: "Customers reached through bank staff or agents", C: "Customer-facing (incl. KYC, fraud, credit)"},
+     triggers: [C]}
+  - {number: 6, section: technical, text: "External data / data transfer",
+     options: {A: "No external data", B: "Direct external data", C: "External data interpreted by the model"}}
+  - {number: 7, section: technical, text: "Data privacy (personal data)",
+     options: {A: "No personal data", B: "General personal data", C: "Sensitive personal data (UU PDP)"},
+     triggers: [C]}
+  - {number: 8, section: technical, text: "Data complexity",
+     options: {A: "Structured", B: "Simple unstructured", C: "Complex unstructured"}}
+  # ---- placeholder wording per AI type (to confirm with AI Governance) ----
+  - {number: 9, section: technical, ai_type: ml_dl, text: "Readiness / AI complexity (ML/DL)",
+     options: {A: "Established technique, well understood", B: "Custom model, documented", C: "Novel or opaque model"}}
+  - {number: 10, section: technical, ai_type: ml_dl, text: "Model capability (ML/DL)",
+     options: {A: "Scoring with human decision", B: "Recommendation reviewed by staff", C: "Automated decision"}}
+  - {number: 11, section: technical, ai_type: ml_dl, text: "Model readiness (ML/DL)",
+     options: {A: "Validated and monitored", B: "Validated, monitoring planned", C: "Not yet validated"}}
+  - {number: 9, section: technical, ai_type: gen_ai, text: "Readiness / AI complexity (Gen AI)",
+     options: {A: "Single prompt, no tools", B: "Multi-step with tools", C: "Autonomous or multi-agent"}}
+  - {number: 10, section: technical, ai_type: gen_ai, text: "Model capability (Gen AI)",
+     options: {A: "Extraction or classification", B: "Generated content reviewed by staff", C: "Generated content sent to customers"}}
+  - {number: 11, section: technical, ai_type: gen_ai, text: "Agents / vendor (Gen AI)",
+     options: {A: "No agent calls, bank-managed model", B: "Bank agents through the gateway", C: "Third-party agents or vendor-hosted model"}}
+  - {number: 9, section: technical, ai_type: off_the_shelf, text: "Readiness (off-the-shelf)",
+     options: {A: "Enterprise product, bank-configured", B: "Enterprise product, vendor-configured", C: "Consumer product"}}
+  - {number: 10, section: technical, ai_type: off_the_shelf, text: "Capability (off-the-shelf)",
+     options: {A: "Read-only assistance", B: "Drafts content for staff", C: "Acts on systems or customers"}}
+  - {number: 11, section: technical, ai_type: off_the_shelf, text: "Vendor controls (off-the-shelf)",
+     options: {A: "Contracted, audited vendor", B: "Contracted vendor, limited audit", C: "Public tool, no vendor controls"},
+     triggers: [C]}
